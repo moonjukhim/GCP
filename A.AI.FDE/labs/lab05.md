@@ -17,3 +17,14 @@
 5. run_hillclimb로 기준점을 잽니다.
 6. 판정 근거, rubrics.json, 에이전트 실행 기록을 보고 스킬을 수정합니다.
 7. cost-per-acre와 neighboring-flood-risk 평균이 둘 다 4.0 초과할 때까지 반복합니다. 체크는 마지막 실행만 보므로, 달성하면 바로 눌러야 합니다.
+
+---
+
+##### Step 4 :
+
+```bash
+cd ~/autoraters
+echo -n "environmental-esa,monthly-tax-holding,flood-zone-flagging" > best_criteria_submission.txt
+cat best_criteria_submission.txt
+gcloud storage cp best_criteria_submission.txt gs://qwiklabs-gcp-01-b08209d544ca-bucket/best_criteria_submission.txt
+```
