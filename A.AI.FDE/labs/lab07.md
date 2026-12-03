@@ -32,7 +32,24 @@
 
 ```bash
 gcloud auth login
+# 코드 확인필요
 gcloud storage cp -r "gs://qwiklabs-gcp-04-e9f9065881d4-l400-apex/*" ~/.
 mkdir ~/.vscode && cp ~/settings.json ~/.vscode/
 agy
 ```
+
+```text
+fastevolve MAP-Elites 섬 구조, 단계적 평가, 로컬 Ollama 앙상블을 갖춘 최소 구현 AlphaEvolve입니다. GPU 런타임에서는 qwen2.5-coder:7b, llama3.1:8b, gemma2:9b 같은 모델이 무리 없이 돌아가고, 훨씬 나은 진화 결과를 낸다고 안내합니다.
+
+질문을 "Gemma 자체를 최적화할 수 있나"로 읽는다면
+
+이 경우는 가능합니다. AlphaEvolve는 대상이 무엇이든 기준 알고리즘과 목표를 주면 더 나은 해법을 자동으로 탐색해서 사람이 읽을 수 있는 최적화된 코드로 돌려주는 방식이라서, 코드와 평가 기준만 있으면 됩니다. 예를 들어 Gemma 추론 커널, 양자화 설정 탐색, 파인튜닝 데이터 전처리 코드 같은 것을 Gemini 기반 AlphaEvolve로 최적화할 수 있습니다. Google도 AlphaEvolve로 Gemini 아키텍처의 핵심 커널을 23% 빠르게 만들어 Gemini 학습 시간을 1% 줄였다고 밝혔습니다.
+```
+
+| #   | configuration                         | cost_per_query |    quality | cost_vs_baseline | quality_vs_baseline |
+| --- | ------------------------------------- | -------------: | ---------: | ---------------: | ------------------: |
+| 0   | baseline (Pro coordinator)            |     0.02851415 | 1.00000000 |              +0% |               +0.00 |
+| 1   | lever 1a: tiering (Flash @ HIGH)      |     0.02004451 | 1.00000000 |             -30% |               +0.00 |
+| 2   | lever 1b: tiering (Flash-Lite @ HIGH) |     0.01133400 | 0.98330000 |             -60% |               -0.02 |
+| 3   | lever 3a: thinking LOW (Flash)        |     0.01352503 | 1.00000000 |             -53% |               +0.00 |
+| 4   | lever 3b: thinking LOW + top_k 2      |     0.01236673 | 0.98330000 |             -57% |               -0.02 |
